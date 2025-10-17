@@ -161,6 +161,8 @@ GEM
     mini_portile2 (2.8.9)
     minitest (5.26.0)
     msgpack (1.8.0)
+    mysql2 (0.5.7)
+      bigdecimal
     net-imap (0.5.12)
       date
       net-protocol
@@ -368,6 +370,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
+  mysql2
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.0.beta1)
