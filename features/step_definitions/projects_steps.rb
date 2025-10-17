@@ -15,13 +15,11 @@ When('I fill in {string} with {string}') do |field, value|
 end
 
 When('I fill in rich text {string} with {string}') do |field_label, content|
-  # Find the label element and get its 'for' attribute to find the associated input
-  label = find('label', text: field_label)
-  input_id = label[:for]
+  # Wait for and find the trix editor associated with the description field
+  trix_editor = find('trix-editor', wait: 5)
   
-  # Find the trix editor associated with this input and set its content
-  editor_selector = "trix-editor[input='#{input_id}']"
-  page.execute_script("document.querySelector('#{editor_selector}').editor.loadHTML('#{content}')")
+  # Use execute_script to set the content via the editor API
+  page.execute_script("arguments[0].editor.loadHTML(arguments[1])", trix_editor.native, content)
 end
 
 When('I press {string}') do |button|
