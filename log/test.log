@@ -263,3 +263,75 @@ Processing by ProjectsController#show as TURBO_STREAM
   Rendered projects/show.html.erb within layouts/application (Duration: 7.4ms | GC: 0.0ms)
   Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.0ms)
 Completed 200 OK in 9ms (Views: 7.8ms | ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.0ms)
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for 127.0.0.1 at 2025-10-18 09:43:59 +1300
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects"[0m
+  [1m[36mActionText::RichText Load (0.1ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = ? AND "action_text_rich_texts"."record_type" = ? AND "action_text_rich_texts"."name" = ? LIMIT ?[0m  [["record_id", 1], ["record_type", "Project"], ["name", "description"], ["LIMIT", 1]]
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.4ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 15.6ms | GC: 0.8ms)
+  Rendered projects/index.html.erb within layouts/application (Duration: 20.6ms | GC: 1.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 26.9ms | GC: 1.2ms)
+Completed 200 OK in 48ms (Views: 28.4ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 6.0ms)
+Started GET "/projects/new" for 127.0.0.1 at 2025-10-18 09:44:00 +1300
+Processing by ProjectsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/new.html.erb within layouts/application
+  Rendered projects/_form.html.erb (Duration: 3.1ms | GC: 0.0ms)
+  Rendered projects/new.html.erb within layouts/application (Duration: 3.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.0ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 4.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+Started POST "/projects" for 127.0.0.1 at 2025-10-18 09:44:00 +1300
+Processing by ProjectsController#create as TURBO_STREAM
+  Parameters: {"project"=>{"name"=>"My JS App", "repo_url"=>"https://github.com/acme/my_js_app", "description"=>"<div>Created via a JS-enabled scenario.</div>"}, "commit"=>"Create Project"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[36mProject Create (0.7ms)[0m  [1m[32mINSERT INTO "projects" ("created_at", "name", "repo_url", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2025-10-17 20:44:00.216174"], ["name", "My JS App"], ["repo_url", "https://github.com/acme/my_js_app"], ["updated_at", "2025-10-17 20:44:00.216174"]]
+  [1m[36mActionText::RichText Create (0.0ms)[0m  [1m[32mINSERT INTO "action_text_rich_texts" ("body", "created_at", "name", "record_id", "record_type", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body", "<div>Created via a JS-enabled scenario.</div>"], ["created_at", "2025-10-17 20:44:00.217513"], ["name", "description"], ["record_id", 2], ["record_type", "Project"], ["updated_at", "2025-10-17 20:44:00.217513"]]
+  [1m[36mActiveStorage::Attachment Load (0.2ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = ? AND "active_storage_attachments"."record_type" = ? AND "active_storage_attachments"."name" = ?[0m  [["record_id", 2], ["record_type", "ActionText::RichText"], ["name", "embeds"]]
+  [1m[36mProject Update (0.0ms)[0m  [1m[33mUPDATE "projects" SET "updated_at" = ? WHERE "projects"."id" = ?[0m  [["updated_at", "2025-10-17 20:44:00.217874"], ["id", 2]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Redirected to http://127.0.0.1:59295/projects/2
+Completed 302 Found in 8ms (ActiveRecord: 1.3ms (4 queries, 0 cached) | GC: 0.0ms)
+Started GET "/projects/2" for 127.0.0.1 at 2025-10-18 09:44:00 +1300
+Processing by ProjectsController#show as TURBO_STREAM
+  Parameters: {"id"=>"2"}
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mActionText::RichText Load (0.2ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = ? AND "action_text_rich_texts"."record_type" = ? AND "action_text_rich_texts"."name" = ? LIMIT ?[0m  [["record_id", 2], ["record_type", "Project"], ["name", "description"], ["LIMIT", 1]]
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.2ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 1.4ms | GC: 0.0ms)
+  Rendered projects/show.html.erb within layouts/application (Duration: 4.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.3ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 4.3ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[35m (0.1ms)[0m  [1m[35mTRUNCATE TABLE "active_storage_variant_records"[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM "active_storage_variant_records"[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_sequence';[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM sqlite_sequence where name = 'active_storage_variant_records';[0m
+  [1m[35m (0.1ms)[0m  [1m[35mTRUNCATE TABLE "active_storage_attachments"[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM "active_storage_attachments"[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_sequence';[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM sqlite_sequence where name = 'active_storage_attachments';[0m
+  [1m[35m (0.0ms)[0m  [1m[35mTRUNCATE TABLE "action_text_rich_texts"[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM "action_text_rich_texts"[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_sequence';[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM sqlite_sequence where name = 'action_text_rich_texts';[0m
+  [1m[35m (0.1ms)[0m  [1m[35mTRUNCATE TABLE "projects"[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM "projects"[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_sequence';[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM sqlite_sequence where name = 'projects';[0m
+  [1m[35m (0.1ms)[0m  [1m[35mTRUNCATE TABLE "active_storage_blobs"[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM "active_storage_blobs"[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_sequence';[0m
+  [1m[35m (0.0ms)[0m  [1m[31mDELETE FROM sqlite_sequence where name = 'active_storage_blobs';[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
