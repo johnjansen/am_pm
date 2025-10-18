@@ -1,0 +1,10 @@
+<div id="<%= dom_id scenario %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Name:</strong>
+    <%= scenario.name %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Feature:</strong>
+    <%= scenario.feature&.name || scenario.feature_id %>
+  </div>
+</div>

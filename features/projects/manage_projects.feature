@@ -18,6 +18,7 @@ Feature: Manage projects
   @javascript
   Scenario: Create a project (JS)
     Given I am on the home page
+    And I open a headless browser
     When I navigate to the new project page
     And I fill in "Name" with "My JS App"
     And I fill in "Repo url" with "https://github.com/acme/my_js_app"

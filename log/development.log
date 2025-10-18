@@ -88,3 +88,277 @@ Migrating to CreateProjects (20251017202059)
   [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='AmPm'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for 127.0.0.1 at 2025-10-18 10:40:49 +1300
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:15
+  Rendered projects/index.html.erb within layouts/application (Duration: 3.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.6ms | GC: 0.0ms)
+Completed 200 OK in 25ms (Views: 10.2ms | ActiveRecord: 1.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/apple-touch-icon-precomposed.png" for 127.0.0.1 at 2025-10-18 10:40:49 +1300
+Started GET "/apple-touch-icon.png" for 127.0.0.1 at 2025-10-18 10:40:49 +1300
+Started GET "/favicon.ico" for 127.0.0.1 at 2025-10-18 10:40:49 +1300
+  
+ActionController::RoutingError (No route matches [GET] "/apple-touch-icon-precomposed.png"):
+  
+  
+ActionController::RoutingError (No route matches [GET] "/apple-touch-icon.png"):
+  
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+Started GET "/projects/new" for 127.0.0.1 at 2025-10-18 10:40:50 +1300
+Processing by ProjectsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/new.html.erb within layouts/application
+  Rendered projects/_form.html.erb (Duration: 15.2ms | GC: 3.0ms)
+  Rendered projects/new.html.erb within layouts/application (Duration: 15.5ms | GC: 3.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.0ms | GC: 3.1ms)
+Completed 200 OK in 21ms (Views: 16.0ms | ActiveRecord: 0.6ms (0 queries, 0 cached) | GC: 3.1ms)
+
+
+Started POST "/projects" for 127.0.0.1 at 2025-10-18 10:41:02 +1300
+Processing by ProjectsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "project"=>{"name"=>"hello", "repo_url"=>"", "description"=>"<div>world</div>"}, "commit"=>"Create Project"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:27:in `block in create'
+  [1m[36mProject Create (2.0ms)[0m  [1m[32mINSERT INTO "projects" ("name", "repo_url", "created_at", "updated_at") VALUES ('hello', '', '2025-10-17 21:41:02.139911', '2025-10-17 21:41:02.139911') RETURNING "id" /*action='create',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:27:in `block in create'
+  [1m[36mActionText::RichText Create (0.2ms)[0m  [1m[32mINSERT INTO "action_text_rich_texts" ("name", "body", "record_type", "record_id", "created_at", "updated_at") VALUES ('description', '<div>world</div>', 'Project', 1, '2025-10-17 21:41:02.143919', '2025-10-17 21:41:02.143919') RETURNING "id" /*action='create',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:27:in `block in create'
+  [1m[36mActiveStorage::Attachment Load (0.0ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 1 AND "active_storage_attachments"."record_type" = 'ActionText::RichText' AND "active_storage_attachments"."name" = 'embeds' /*action='create',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:27:in `block in create'
+  [1m[36mProject Update (0.0ms)[0m  [1m[33mUPDATE "projects" SET "updated_at" = '2025-10-17 21:41:02.145727' WHERE "projects"."id" = 1 /*action='create',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:27:in `block in create'
+Redirected to http://127.0.0.1:3000/projects/1
+Completed 302 Found in 25ms (ActiveRecord: 2.8ms (4 queries, 0 cached) | GC: 0.7ms)
+
+
+Started GET "/projects/1" for 127.0.0.1 at 2025-10-18 10:41:02 +1300
+Processing by ProjectsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:63:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mActionText::RichText Load (0.0ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_project.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.3ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 2.0ms | GC: 0.1ms)
+  Rendered projects/show.html.erb within layouts/application (Duration: 3.2ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.5ms | GC: 0.2ms)
+Completed 200 OK in 5ms (Views: 3.6ms | ActiveRecord: 0.1ms (2 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/projects" for 127.0.0.1 at 2025-10-18 10:41:03 +1300
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:15
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:16
+  [1m[36mActionText::RichText Load (0.1ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_project.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.8ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 3.7ms | GC: 0.0ms)
+  Rendered projects/index.html.erb within layouts/application (Duration: 6.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.7ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 9.9ms | ActiveRecord: 0.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/projects/1/edit" for 127.0.0.1 at 2025-10-18 10:41:05 +1300
+Processing by ProjectsController#edit as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='edit',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:63:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/edit.html.erb within layouts/application
+  [1m[36mActionText::RichText Load (0.2ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='edit',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_form.html.erb:27
+  Rendered projects/_form.html.erb (Duration: 14.7ms | GC: 8.6ms)
+  Rendered projects/edit.html.erb within layouts/application (Duration: 15.5ms | GC: 8.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.3ms | GC: 8.6ms)
+Completed 200 OK in 21ms (Views: 17.4ms | ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 8.6ms)
+
+
+Started GET "/projects" for 127.0.0.1 at 2025-10-18 10:41:07 +1300
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:15
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:16
+  [1m[36mActionText::RichText Load (0.2ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_project.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.4ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 3.1ms | GC: 0.0ms)
+  Rendered projects/index.html.erb within layouts/application (Duration: 7.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.5ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.6ms | ActiveRecord: 0.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='AmPm'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Migrating to CreateFeatures (20251017214453)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='AmPm'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "features" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "project_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_940aa5d5fe"
+FOREIGN KEY ("project_id")
+  REFERENCES "projects" ("id")
+) /*application='AmPm'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_features_on_project_id" ON "features" ("project_id") /*application='AmPm'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251017214453') RETURNING "version" /*application='AmPm'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='AmPm'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/" for 127.0.0.1 at 2025-10-18 11:00:05 +1300
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Processing by ProjectsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering projects/index.html.erb within layouts/application
+  [1m[36mProject Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "projects" LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:15
+  [1m[36mProject Load (0.0ms)[0m  [1m[34mSELECT "projects".* FROM "projects" /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/index.html.erb:16
+  [1m[36mActionText::RichText Load (0.0ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='index',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_project.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.4ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 15.0ms | GC: 0.0ms)
+  Rendered projects/index.html.erb within layouts/application (Duration: 21.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 36.1ms | GC: 8.5ms)
+Completed 200 OK in 51ms (Views: 36.7ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 8.5ms)
+
+
+Started GET "/projects/1/edit" for 127.0.0.1 at 2025-10-18 11:00:07 +1300
+Processing by ProjectsController#edit as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='edit',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:63:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/edit.html.erb within layouts/application
+  [1m[36mActionText::RichText Load (0.2ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='edit',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_form.html.erb:27
+  Rendered projects/_form.html.erb (Duration: 10.2ms | GC: 0.4ms)
+  Rendered projects/edit.html.erb within layouts/application (Duration: 11.5ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.3ms | GC: 0.4ms)
+Completed 200 OK in 19ms (Views: 13.0ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 1.5ms)
+
+
+Started GET "/projects/1" for 127.0.0.1 at 2025-10-18 11:00:11 +1300
+Processing by ProjectsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:63:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mActionText::RichText Load (0.2ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_project.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.4ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 2.7ms | GC: 0.0ms)
+  [1m[36mFeature Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "features" WHERE "features"."project_id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:19
+  Rendered projects/show.html.erb within layouts/application (Duration: 14.1ms | GC: 1.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.0ms | GC: 1.0ms)
+Completed 200 OK in 21ms (Views: 15.4ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/projects/1/features/new" for 127.0.0.1 at 2025-10-18 11:00:13 +1300
+Processing by FeaturesController#new as HTML
+  Parameters: {"project_id"=>"1"}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='new',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:22:in `new'
+  Rendering layout layouts/application.html.erb
+  Rendering features/new.html.erb within layouts/application
+  Rendered features/_form.html.erb (Duration: 4.1ms | GC: 0.4ms)
+  Rendered features/new.html.erb within layouts/application (Duration: 5.7ms | GC: 0.8ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.3ms | GC: 0.8ms)
+Completed 200 OK in 16ms (Views: 7.3ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.8ms)
+
+
+Started POST "/projects/1/features" for 127.0.0.1 at 2025-10-18 11:00:43 +1300
+Processing by FeaturesController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "feature"=>{"name"=>"authentication", "project_id"=>"1", "description"=>"<div>a user can login, logout, and has a profile page</div>"}, "commit"=>"Create Feature", "project_id"=>"1"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+  [1m[36mProject Load (2.8ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+  [1m[36mFeature Create (0.6ms)[0m  [1m[32mINSERT INTO "features" ("name", "project_id", "created_at", "updated_at") VALUES ('authentication', 1, '2025-10-17 22:00:43.848266', '2025-10-17 22:00:43.848266') RETURNING "id" /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+  [1m[36mActionText::RichText Create (0.1ms)[0m  [1m[32mINSERT INTO "action_text_rich_texts" ("name", "body", "record_type", "record_id", "created_at", "updated_at") VALUES ('description', '<div>a user can login, logout, and has a profile page</div>', 'Feature', 1, '2025-10-17 22:00:43.851708', '2025-10-17 22:00:43.851708') RETURNING "id" /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+  [1m[36mActiveStorage::Attachment Load (0.5ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_id" = 2 AND "active_storage_attachments"."record_type" = 'ActionText::RichText' AND "active_storage_attachments"."name" = 'embeds' /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+  [1m[36mFeature Update (0.0ms)[0m  [1m[33mUPDATE "features" SET "updated_at" = '2025-10-17 22:00:43.853876' WHERE "features"."id" = 1 /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*action='create',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:35:in `block in create'
+Redirected to http://127.0.0.1:3000/features/1
+Completed 302 Found in 37ms (ActiveRecord: 4.7ms (5 queries, 0 cached) | GC: 19.9ms)
+
+
+Started GET "/features/1" for 127.0.0.1 at 2025-10-18 11:00:43 +1300
+Processing by FeaturesController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mFeature Load (0.1ms)[0m  [1m[34mSELECT "features".* FROM "features" WHERE "features"."id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='features'*/[0m
+  ↳ app/controllers/features_controller.rb:71:in `set_feature'
+  Rendering layout layouts/application.html.erb
+  Rendering features/show.html.erb within layouts/application
+  [1m[36mProject Load (0.1ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='features'*/[0m
+  ↳ app/views/features/_feature.html.erb:9
+  [1m[36mActionText::RichText Load (0.1ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Feature' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='show',application='AmPm',controller='features'*/[0m
+  ↳ app/views/features/_feature.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.1ms | GC: 0.0ms)
+  Rendered features/_feature.html.erb (Duration: 1.7ms | GC: 0.0ms)
+  Rendered features/show.html.erb within layouts/application (Duration: 2.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.1ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 3.1ms | ActiveRecord: 0.2ms (3 queries, 0 cached) | GC: 2.5ms)
+
+
+Started GET "/projects/1" for 127.0.0.1 at 2025-10-18 11:00:46 +1300
+Processing by ProjectsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mProject Load (0.2ms)[0m  [1m[34mSELECT "projects".* FROM "projects" WHERE "projects"."id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/controllers/projects_controller.rb:63:in `set_project'
+  Rendering layout layouts/application.html.erb
+  Rendering projects/show.html.erb within layouts/application
+  [1m[36mActionText::RichText Load (0.2ms)[0m  [1m[34mSELECT "action_text_rich_texts".* FROM "action_text_rich_texts" WHERE "action_text_rich_texts"."record_id" = 1 AND "action_text_rich_texts"."record_type" = 'Project' AND "action_text_rich_texts"."name" = 'description' LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/_project.html.erb:13
+  Rendered /Users/johnjansen/.gem/ruby/3.5.0/gems/actiontext-8.1.0.rc1/app/views/action_text/contents/_content.html.erb within layouts/action_text/contents/_content (Duration: 0.4ms | GC: 0.0ms)
+  Rendered projects/_project.html.erb (Duration: 2.8ms | GC: 0.0ms)
+  [1m[36mFeature Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "features" WHERE "features"."project_id" = 1 LIMIT 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:19
+  [1m[36mFeature Load (0.1ms)[0m  [1m[34mSELECT "features".* FROM "features" WHERE "features"."project_id" = 1 /*action='show',application='AmPm',controller='projects'*/[0m
+  ↳ app/views/projects/show.html.erb:20
+  Rendered projects/show.html.erb within layouts/application (Duration: 6.6ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.2ms | GC: 0.5ms)
+Completed 200 OK in 13ms (Views: 7.6ms | ActiveRecord: 0.5ms (4 queries, 0 cached) | GC: 0.5ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='AmPm'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Migrating to CreateScenarios (20251017221300)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='AmPm'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "scenarios" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "feature_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ec398eb0b5"
+FOREIGN KEY ("feature_id")
+  REFERENCES "features" ("id")
+) /*application='AmPm'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_scenarios_on_feature_id" ON "scenarios" ("feature_id") /*application='AmPm'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251017221300') RETURNING "version" /*application='AmPm'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='AmPm'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='AmPm'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.

@@ -8,8 +8,8 @@
 require 'cucumber/rails'
 require 'rspec/expectations'
 
-# Configure Capybara to use headless Chrome
-Capybara.default_driver = :selenium_chrome_headless
+# Configure Capybara drivers (default headless; switchable via tags or ENV)
+Capybara.default_driver = ENV.fetch('CAPYBARA_DRIVER', 'selenium_chrome_headless').to_sym
 Capybara.javascript_driver = :selenium_chrome_headless
 Capybara.default_max_wait_time = 5
 
@@ -57,3 +57,16 @@ end
 # The :transaction strategy is faster, but might give you threading problems.
 # See https://github.com/cucumber/cucumber-rails/blob/master/features/choose_javascript_database_strategy.feature
 Cucumber::Rails::Database.javascript_strategy = :truncation
+
+# Allow switching between headed and headless browsers via tags
+Before('@headed') do
+  Capybara.current_driver = :selenium_chrome
+end
+
+Before('@headless') do
+  Capybara.current_driver = :selenium_chrome_headless
+end
+
+After('@headed,@headless') do
+  Capybara.use_default_driver
+end

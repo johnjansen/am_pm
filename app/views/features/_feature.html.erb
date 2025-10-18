@@ -1,0 +1,14 @@
+<div id="<%= dom_id feature %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Name:</strong>
+    <%= feature.name %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Project:</strong>
+    <%= feature.project&.name || feature.project_id %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Description:</strong>
+    <%= feature.description %>
+  </div>
+</div>

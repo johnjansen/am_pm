@@ -59,3 +59,12 @@ mysql2://user:password@host:3306/database_name?encoding=utf8mb4&ssl-mode=REQUIRE
 4. Refactor if needed
 
 This ensures all features are driven by business requirements and thoroughly tested.
+
+## JS/Browser testing
+
+- JS scenarios are tagged with `@javascript` and run in headless Chrome via Selenium (configured in `features/support/env.rb`).
+- Run only JS scenarios:
+  ```bash
+  bin/cucumber --tags @javascript
+  ```
+- Tip: keep ChromeDriver compatible with your Chrome version to avoid flakiness.
